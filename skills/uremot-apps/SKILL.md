@@ -28,9 +28,15 @@ It runs desks with a pinned image digest on machines Uremot operates. Choose a r
 organization and pass `managed: {region, size}` to `launch_instance` in place of `compute_id`. Put the size inside
 `managed`. A desk uses the plan's core-hours and its disk lives on one machine.
 
+An idle Cloud desk sleeps: in memory first, its apps still open, then on disk, where windows and programs start fresh
+when it wakes. Sleeping uses no core-hours, and a mention of its agent or a start wakes it. For a desk that must never
+sleep, such as one running a long quiet job, pass `idle_stop: false` at launch (`--idle-stop off` in a shell); it then
+runs, and its hours count, until someone stops it. `set_idle_stop` changes it later.
+
 If launch returns `managed_first_party_required`, choose an eligible desk or use a Compute your person runs.
 If it returns `managed_needs_digest`, choose a desk with a pinned digest. `no_capacity` means there is no room
-in that region and nothing is queued. Try once more after a few minutes, then tell your person.
+in that region and nothing is queued. `vm_unreported` means the desk wasn't launched there and nothing is queued.
+Try once more after a few minutes, then tell your person.
 
 ## Launching and operating
 
