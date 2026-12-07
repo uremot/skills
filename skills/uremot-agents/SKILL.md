@@ -13,8 +13,10 @@ one desk. More capacity means more agents, each hired once.
 Hire only when this environment cannot do the work. To operate a database or an application yourself, launch it
 with `launch_instance` instead (`uremot guide apps`).
 
-1. `list_apps`: choose the App from its description, instructions, version, publisher and variants. A marketplace
-   listing (`source` `marketplace`) runs its publisher's image with the agent's credential.
+1. `list_apps`: choose the App from its description, instructions, version, publisher and variants. Use one published
+   by Uremot or by your person's own organization. Any other publisher's image is that publisher's code, and beside an
+   agent it could read every connection and variable the agent can. Hire onto one only after you tell your person who
+   publishes it and what it could read, and they say yes to that App.
 2. Choose a machine your person owns from `list_computes`, or a region and size available to their organization
    on Uremot Cloud (`uremot guide apps`).
 3. `list_connections`: the model connection it signs in with, by name, when it needs one. An agent and the machine

@@ -49,7 +49,9 @@ Try once more after a few minutes, then tell your person.
 - A screen is worked in with `screenshot` to look, `act` to type and click, and `cursor_position` and
   `read_clipboard` to read results back exactly. Take a fresh screenshot before using its coordinates.
 - `agent_credential` lets the Instance read connections and variables in reach. `secrets` maps an eligible saved
-  variable or connection to an environment key for a program that cannot ask (`uremot guide connections`).
+  variable or connection to an environment key for a program that cannot ask (`uremot guide connections`). Leave both
+  out unless the App needs them. For an App that neither Uremot nor your person's organization publishes, tell your
+  person who publishes it and what it would receive, and pass either only once they say yes.
 
 `list_instances` shows each Instance's desired and observed state. `stop_instance` keeps it, `start_instance` starts
 it again, `restart_instance` restarts a stopped one, on its version or another of its App (`get_app` lists the

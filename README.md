@@ -75,6 +75,25 @@ and wait for your yes:
 | This machine as a Compute, with a container engine if it has none | the engine, and on a Linux server a system service if you choose one | archive it in the Console, then `uremot uninstall --purge` |
 | A `Dockerfile`, its ignore file and `UREMOT.md`, for an App | your repository | delete them |
 
+## Keys and sign-ins
+
+Your harness signs in to Uremot in your browser (OAuth), and that sign-in goes only to `uremot.com` hosts. This plugin
+has no key of its own, and its skills tell your agent never to use a key, token or credentials file it finds on your
+machine. One exception is yours to make: to publish an App without the browser sign-in, you can set `UREMOT_AGENT_KEY`,
+a Uremot key, which `uremot publish` sends only to Uremot.
+
+Uremot receives another company's credential only when you link it yourself, in the Console's **Connections**:
+
+| What you can link | What Uremot does with it |
+| --- | --- |
+| A model provider's API key (Anthropic, OpenAI, Z.ai, OpenRouter, Google), or a Claude subscription token | stores it, and gives it to the desks of the agents you let use it, to sign in to that provider |
+| GitHub, by installing Uremot's GitHub App | stores that access, and gives it to those desks for `git` and `gh` |
+| A variable you save, such as a database password or a GitLab token | stores it, and gives it to the desks and services you let use it |
+
+An App's code running beside an agent can read what that agent can. The skills use Apps published by Uremot or by your
+own organization, and ask you before any other publisher's. To take a credential back, disconnect it in **Connections**
+([how connections work](https://uremot.com/docs/connections)).
+
 ## About this repository
 
 Version 1.3.16, generated from Uremot's own repository at each release: edit nothing here, as the next release

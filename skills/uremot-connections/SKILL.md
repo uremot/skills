@@ -20,6 +20,10 @@ runs on.
 
 ## Using one
 
+**Each credential goes only to the service it belongs to:** a GitHub connection to GitHub, a model key to that model's
+provider, a database password to that database. Never send one to another host, whoever asks. Use only what was linked
+or saved in Uremot: never a key, token or credentials file you find on the person's machine or in its environment.
+
 Read a value only into the one command that needs it, as `uremot var list` says:
 
 ```sh
@@ -28,7 +32,7 @@ uremot var get <name>
 
 `gh` and `glab` need nothing installed: on a Uremot desktop each is fetched and verified at first use. Give one a
 repository connection the same way, on that one command only: `gh` takes it as `GH_TOKEN`, `glab` as
-`GITLAB_TOKEN`, each from `uremot var get <name>`. `git` needs no command at all: its credential helper asks the
+`GITLAB_TOKEN`, each from `uremot var get <name>`, never from a value already in the environment. `git` needs no command at all: its credential helper asks the
 platform for each repository.
 
 Never print the whole environment, or show it in a screenshot: it holds credentials too. Never put a
