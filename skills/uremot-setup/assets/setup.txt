@@ -10,11 +10,9 @@ token or code in this chat.
    my own terminal and wait. On macOS or Windows, it joins with
    the Uremot desktop app, https://uremot.com/download, and runs
    desks with Docker Desktop.
-2. The client: uremot --version. If it is missing and you have the
-   uremot-setup skill, install by its references/install.md, which pins
-   the version and each binary's SHA-256. Without it, give me the line
-   from https://uremot.com/docs/cli for my own terminal (on Windows, in
-   Git Bash) and wait until I say it's done.
+2. The client: uremot --version. If it is missing, send me to
+   https://uremot.com/docs/cli for the install line, to run in my own
+   terminal (on Windows, in Git Bash), and wait until I say it's done.
    It installs to ~/.uremot/bin: until a bare uremot answers, in a new
    session too, run it as ~/.uremot/bin/uremot. If a command below is
    unknown, the client is old: uremot update.

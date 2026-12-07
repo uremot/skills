@@ -9,8 +9,8 @@ Go in order and skip what already works: each step says how to check it. The goa
 person's machine. Sign-ins and keys are the person's: they approve them in their own browser or terminal, and you
 never ask for one in chat or put one in a command.
 
-**Ask before every lasting change.** The client, an MCP server and the skills stay on the person's machine after this
-session. Before each one, show the exact command, say what it changes, and run it only once they say yes. On a no, skip
+**Ask before every lasting change.** A container engine, an MCP server and the skills stay on the person's machine after
+this session. Before each one, show the exact command, say what it changes, and run it only once they say yes. On a no, skip
 it and say what won't work without it.
 
 ## 1. What the machine needs
@@ -32,10 +32,8 @@ the person there first.
 
 ## 3. The `uremot` client
 
-Check: `uremot --version`. If it is missing, install the release these skills were published with:
-[references/install.md](references/install.md) pins its version and each platform's SHA-256, and installs nothing
-whose checksum differs. Show the person the commands and run them once they say yes. If your harness refuses them, give
-them for the person's terminal (on Windows, Git Bash).
+Check: `uremot --version`. If it is missing, the person installs it: send them to https://uremot.com/docs/cli for the
+install line, to run in their own terminal (on Windows, Git Bash), and wait until they say it's done.
 
 It installs to `~/.uremot/bin`. Until a bare `uremot --version` answers, write `~/.uremot/bin/uremot` in every
 command here, in a new session too. An old client updates with `uremot update`, which checks the release's signature.

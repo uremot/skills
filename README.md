@@ -69,7 +69,7 @@ and wait for your yes:
 
 | Change | Where | Undo |
 | --- | --- | --- |
-| The `uremot` client, from a pinned release whose checksum must match | `~/.uremot/bin` | `uremot uninstall` |
+| The `uremot` client, which you install yourself ([how](https://uremot.com/docs/cli)) | `~/.uremot/bin` | `uremot uninstall` |
 | Uremot's MCP server, for a harness without this plugin | the harness's user configuration | `claude mcp remove --scope user uremot`, or your harness's own command |
 | These skills, for a harness without this plugin | the harness's user skills folder | delete its `uremot-*` folders |
 | This machine as a Compute, with a container engine if it has none | the engine, and on a Linux server a system service if you choose one | archive it in the Console, then `uremot uninstall --purge` |
