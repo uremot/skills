@@ -1,8 +1,9 @@
 # Install `uremot` 1.3.16
 
 The client release these skills were published with, pinned by version and by each binary's SHA-256. Pick the
-machine's platform (`uname -s` and `uname -m`), show the person the block, then run it. It installs only when the
-checksum matches: on a mismatch the download is not the reviewed release, so stop and tell the person.
+machine's platform (`uname -s` and `uname -m`), show the person the block, and run it only once they say yes. It puts
+one file in `~/.uremot/bin`, and only when the checksum matches: on a mismatch the download is not the reviewed release,
+so stop and tell the person.
 
 ## Linux, x86_64
 

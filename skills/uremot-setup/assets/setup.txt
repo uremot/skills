@@ -1,6 +1,8 @@
 Set up Uremot on this machine for me, through to a first agent at work.
-Show me each command before you run it. Sign-ins are mine, in my browser:
-never ask me for a password, key, token or code in this chat.
+Show me each command before you run it. Before one that installs
+something or changes my settings, say what it changes and wait for my
+yes. Sign-ins are mine, in my browser: never ask me for a password, key,
+token or code in this chat.
 
 1. What this machine needs: on Linux, a container engine (docker info
    answers). You may install or start one: show me the exact command and
@@ -16,8 +18,9 @@ never ask me for a password, key, token or code in this chat.
    It installs to ~/.uremot/bin: until a bare uremot answers, in a new
    session too, run it as ~/.uremot/bin/uremot. If a command below is
    unknown, the client is old: uremot update.
-3. Install your skills: uremot skills install --harness claude-code, codex
-   or opencode, whichever you are. Then follow the uremot-setup skill, or
-   uremot guide setup if you can't see it yet, and skip what already works.
+3. Uremot's skills, unless you already have them: once I say yes, uremot
+   skills install --harness claude-code, codex or opencode, whichever you
+   are. Then follow the uremot-setup skill, or uremot guide setup if you
+   can't see it yet, and skip what already works.
 4. Once you have Uremot's tools, hire a first agent with me and give it a
    task.

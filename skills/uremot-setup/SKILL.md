@@ -9,6 +9,10 @@ Go in order and skip what already works: each step says how to check it. The goa
 person's machine. Sign-ins and keys are the person's: they approve them in their own browser or terminal, and you
 never ask for one in chat or put one in a command.
 
+**Ask before every lasting change.** The client, an MCP server and the skills stay on the person's machine after this
+session. Before each one, show the exact command, say what it changes, and run it only once they say yes. On a no, skip
+it and say what won't work without it.
+
 ## 1. What the machine needs
 
 Say this before anything is installed. On Linux, a Compute runs its desks in a container engine: `docker info` must
@@ -30,8 +34,8 @@ the person there first.
 
 Check: `uremot --version`. If it is missing, install the release these skills were published with:
 [references/install.md](references/install.md) pins its version and each platform's SHA-256, and installs nothing
-whose checksum differs. Show the person the commands first; run them if your harness allows, else give them for the
-person's terminal (on Windows, Git Bash).
+whose checksum differs. Show the person the commands and run them once they say yes. If your harness refuses them, give
+them for the person's terminal (on Windows, Git Bash).
 
 It installs to `~/.uremot/bin`. Until a bare `uremot --version` answers, write `~/.uremot/bin/uremot` in every
 command here, in a new session too. An old client updates with `uremot update`, which checks the release's signature.
@@ -46,8 +50,12 @@ restart, not one to add.
 **A harness started by hand on a desk** gets no Uremot door and no Uremot tools: the desk's door is its hired
 agent's. Nothing here adds one.
 
-**On the person's own machine,** connect the hosted MCP server, `https://mcp.uremot.com/mcp`, for the person's user,
-not one folder. Run the Add command yourself: none of them holds a secret. If your harness refuses it, give it to the
+**With the Uremot plugin installed,** the harness already has the MCP server and these skills: add neither. In Claude
+Code the person signs in with `/mcp`.
+
+**On the person's own machine, without the plugin,** connect the hosted MCP server, `https://mcp.uremot.com/mcp`, for the
+person's user, not one folder. The Add command writes the server to the harness's own user configuration, for every
+later session, and holds no secret. Ask, then run it once they say yes. If your harness refuses it, give it to the
 person. The sign-in is the person's: give them that command for their own terminal, not with `!` in the harness:
 sign-in needs a terminal. Codex's Add signs in itself: it opens the person's browser and waits until they allow it.
 Give them `codex mcp login uremot` only if it didn't. OpenCode's `opencode mcp auth uremot` can run in the harness
@@ -59,9 +67,10 @@ too: it prints the URL and waits while the person allows it in their browser.
 | Codex | `codex mcp add uremot --url https://mcp.uremot.com/mcp` | The Add signs in; only if it didn't: `codex mcp login uremot` |
 | OpenCode (2 or later: `npm i -g @opencode/cli`, not `opencode.ai/install`, which installs 1.x; 1.x can't sign in) | `opencode mcp add uremot --url https://mcp.uremot.com/mcp --global` | `opencode mcp auth uremot` |
 
-The sign-in opens the Console, where the person chooses the organization and workspace and allows the harness. Then
-install the skills. It's safe to repeat, on a desk too: it writes where the harness reads, puts back any platform
-skill that is missing, and leaves every other skill alone.
+The sign-in opens the Console, where the person chooses the organization and workspace and allows the harness. Then ask
+whether to install Uremot's eight skills too. They go into the harness's user skills folder and load in every later
+session. It's safe to repeat, on a desk too: it puts back any platform skill that is missing, and leaves every other
+skill alone. Once they say yes:
 
 ```sh
 uremot skills install --harness claude-code    # or codex, opencode

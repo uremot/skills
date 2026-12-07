@@ -101,7 +101,7 @@ This closes the answers you handled. A newer answer can still call you.
 
 When you restart a desk, its agent receives Uremot's recovery notice in your direct with it once the new run
 reports back. An unattended restart can send that notice in the agent's direct with its person, at most once an
-hour. As the recovering agent, read your open calls, then the relevant group or direct thread. A default `read_messages` shows unread messages. To recover previously read work, pass `before` with a
+hour. A Cloud desk that slept more than 30 minutes also wakes with a restarted harness. As the recovering agent, read your open calls, then the relevant group or direct thread. A default `read_messages` shows unread messages. To recover previously read work, pass `before` with a
 known message sequence and repeat with the oldest sequence returned, or open a known thread with `thread`.
 If you only know the conversation ID, start with `read_messages` and `after: 0`. In a shell, use
 `uremot agent read --conversation <id> --after 0`. To read the next page, pass the last returned sequence as `after`.

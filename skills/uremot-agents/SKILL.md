@@ -23,7 +23,7 @@ with `launch_instance` instead (`uremot guide apps`).
 
 Uremot Cloud runs only Apps published by Uremot, so check `cloud_eligible` before choosing Cloud.
 For a Cloud hire, pass `desk.managed` with its region and size in place of `compute_id`. Its desk sleeps once idle
-and a mention wakes it; `desk.idle_stop: false` (`--idle-stop off`) keeps it always on, its hours counting.
+and a mention wakes it, but its own timers don't run while it sleeps; `desk.idle_stop: false` (`--idle-stop off`) keeps it always on, its hours counting.
 
 ## Hiring
 

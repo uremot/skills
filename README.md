@@ -61,6 +61,20 @@ Then sign in to Uremot when your agents ask; in Claude Code, `/mcp`.
 | `uremot-setup` | Set up Uremot from nothing to a first running Instance, or find out why it doesn't work. |
 | `uremot-state` | Read what Uremot says about agents and Instances, and recover. |
 
+## What it changes on your machine
+
+Installing the plugin adds the MCP server and the skills above, and no hooks. Nothing else changes until you ask your
+agent to set Uremot up or to make an App from a repository. Then the skills have it show you each lasting change first,
+and wait for your yes:
+
+| Change | Where | Undo |
+| --- | --- | --- |
+| The `uremot` client, from a pinned release whose checksum must match | `~/.uremot/bin` | `uremot uninstall` |
+| Uremot's MCP server, for a harness without this plugin | the harness's user configuration | `claude mcp remove --scope user uremot`, or your harness's own command |
+| These skills, for a harness without this plugin | the harness's user skills folder | delete its `uremot-*` folders |
+| This machine as a Compute, with a container engine if it has none | the engine, and on a Linux server a system service if you choose one | archive it in the Console, then `uremot uninstall --purge` |
+| A `Dockerfile`, its ignore file and `UREMOT.md`, for an App | your repository | delete them |
+
 ## About this repository
 
 Version 1.3.16, generated from Uremot's own repository at each release: edit nothing here, as the next release

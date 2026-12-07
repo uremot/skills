@@ -21,8 +21,8 @@ and runs `uremot` from its Compute, or UremotOS's copy. So the person picks no h
 
 Paths to this skill's own files (`references/`, `assets/`) are relative to its root, the directory that holds this
 `SKILL.md`. Read a reference when its step comes, not before. Reading this through `uremot guide` shows only this
-file: install the skill first (`uremot skills install --harness <yours>`, or `--dir <directory>`) so the rest is on
-disk.
+file. The rest must be on disk: ask the person whether to install Uremot's skills, and once they say yes run
+`uremot skills install --harness <yours>`, or `--dir <directory>` to keep them out of the harness's own folder.
 
 The steps run in order: Check, Scan, Interview, Write, Build and publish. Rebuild is the same flow over files this
 skill wrote before. Writing the files needs neither `uremot` nor a container engine; building and publishing needs

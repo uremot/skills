@@ -9,9 +9,9 @@ A Compute is a machine enrolled into a workspace. Its daemon connects it to the 
 containers through a container engine (Docker, or any engine that serves the Docker socket). A desktop app Compute
 also shares its own desktop, which needs no engine.
 
-Installing or starting the container engine needs root, and so does any command here with `sudo`. Show the person the
-exact command first, and run it once they say yes. Where you can't get root (`sudo` asks for a password, or your sandbox
-refuses), give them the command and its link for their own terminal, and wait until they say it's done. Never ask for a
+Installing or starting the container engine needs root, and so does any command here with `sudo`. For those, and for
+anything else that installs software or a service, show the person the exact command first, and run it once they say
+yes. Where you can't get root (`sudo` asks for a password, or your sandbox refuses), give them the command and its link for their own terminal, and wait until they say it's done. Never ask for a
 password in chat. `sudo -n true` tells you which, without a prompt: it exits 0 when root is yours, and fails at once
 with "a password is required" when it isn't.
 
