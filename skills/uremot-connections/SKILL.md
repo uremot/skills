@@ -37,8 +37,8 @@ platform for each repository.
 
 Never print the whole environment, or show it in a screenshot: it holds credentials too. Never put a
 value in output, chat, command arguments, files, images or commits, and never ask anyone to paste one
-into chat. A program that cannot ask for a value gets it through `launch_instance`'s `secrets`, under an environment
-key (`uremot guide apps`).
+into chat. A program that cannot ask for a value gets it through `secrets` on `launch_instance` or `hire_agent`,
+under an environment key (`uremot guide apps`).
 
 ## Model connections
 
