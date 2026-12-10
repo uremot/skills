@@ -49,7 +49,6 @@ machine, choose the organization and workspace, and press **Join**. It also need
 - `containers`: `available` (it can run Instances), `unsupported` (no engine answers there), `blocked` (its owner
   turned containers off on that machine, and only they can change it) or `unknown` (not reported yet).
 - `client_version`: absent when it never connected.
-- `network.status`: its place on the workspace network; `unsupported` means its client is too old for it.
 
 ## Check on the machine
 

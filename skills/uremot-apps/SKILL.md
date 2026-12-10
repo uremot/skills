@@ -46,7 +46,7 @@ Try once more after a few minutes, then tell your person.
 `uremot instance launch` does the same, and its `--env-file` (mode `0600`) keeps `env` values out of your transcript.
 `hire_agent` and `uremot agent hire` take the same `slug`, `env` and `secrets`, fixed once created.
 
-- A service is reached by its `slug` on its declared `ports`, from any machine of the workspace.
+- A service is reached by its `slug` in its workspace, on the same machine.
 - A screen is worked in with `screenshot` to look, `act` to type and click, and `cursor_position` and
   `read_clipboard` to read results back exactly. Take a fresh screenshot before using its coordinates.
 - `agent_credential` lets the Instance read connections and variables in reach; a hired agent always can. `secrets`

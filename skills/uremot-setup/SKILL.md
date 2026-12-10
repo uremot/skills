@@ -103,7 +103,7 @@ watch link; the agent reports back in their chat. To see a desk without an agent
 | `401`, or the tools stopped answering | — | the person signs in again (step 4); a revoked Console key needs a new one |
 | `terms_not_accepted` | — | the person opens the Console and accepts the terms (step 2), then the command runs again |
 | A machine offline, without a container engine, or with a broken identity | `list_computes`; on the machine itself, never inside an Instance, `uremot compute status` | `uremot guide computes` |
-| `network.status` `unsupported`, or a command named here is missing | `uremot --version` | `uremot update` |
+| A command named here is missing | `uremot --version` | `uremot update` |
 | `429 quota_exceeded` | its message names the window | wait for that window to pass; never retry in a loop |
 | `409 plan_limit` | its message names the limit | archive what isn't needed; for more, the person writes to support@uremot.com |
 | `409 try_again` | — | send the same request again: the platform gave up having written nothing |

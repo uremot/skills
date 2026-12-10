@@ -11,8 +11,8 @@ here, not what the repository already says. Sections:
   Scan). The base's git credential helper asks the platform for a credential when one was granted at launch; there is
   no ssh key in an Instance.
 - **Build, test and run:** the commands from the evidence, each with the file it came from.
-- **Services:** each service the project needs (a database, a broker), by name. It runs as its own Instance and is
-  reached by its slug on the workspace network, never `localhost`. This skill does not create them.
+- **Services:** each service the project needs (a database, a broker), by name. It runs as its own Instance on the
+  same machine and is reached by its slug, never `localhost`. This skill does not create them.
 - **Tools:** the agent's harness, `uremot`, `gh` and `glab` come with the desk; install none of them.
 - **Connections and variables:** `uremot var list` shows what the Instance can reach and how to use each entry.
 - **What cannot run here:** an Instance has no container engine, so `docker build`, `docker compose` and
