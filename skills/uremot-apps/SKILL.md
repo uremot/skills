@@ -44,9 +44,10 @@ Try once more after a few minutes, then tell your person.
 
 `launch_instance` starts an App's variant on a machine and returns a URL a person can open to watch it. In a shell,
 `uremot instance launch` does the same, and its `--env-file` (mode `0600`) keeps `env` values out of your transcript.
-`hire_agent` and `uremot agent hire` take the same `slug`, `env` and `secrets`, fixed once created.
+`hire_agent` and `uremot agent hire` take the same `slug`, `env`, `secrets` and `tailnet`, fixed once created.
 
-- A service is reached by its `slug` in its workspace, on the same machine.
+- A service is reached by its `slug` only from its workspace on the same machine. From anywhere else, use its
+  full name on the tailnet (below).
 - A screen is worked in with `screenshot` to look, `act` to type and click, and `cursor_position` and
   `read_clipboard` to read results back exactly. Take a fresh screenshot before using its coordinates.
 - `agent_credential` lets the Instance read connections and variables in reach; a hired agent always can. `secrets`
@@ -68,6 +69,22 @@ What a desk needs comes to it, so an App installs none of it:
   version.
 - An agent's harness and herdr are downloaded from their vendors at each start, verified and cached; `gh` and
   `glab` the same way at first use.
+
+## The tailnet
+
+Where your person's organization has linked a tailnet, every Instance joins it by default and becomes a device there.
+Its full name, `<slug>--<workspace>.<tailnet suffix>`, is `tailnet_dns_name` in `list_instances`
+(`uremot instance list`), present once it has joined. That name reaches it from another machine, from a Cloud desk and
+from a person's own device on the tailnet, on every port it listens on: `psql -h db--team.tail0example.ts.net`. The
+bare `slug` does not resolve there.
+
+A tailnet device is reachable by every other device the tailnet's policy allows, in every workspace, past the boundaries
+that keep workspaces apart otherwise. Keep an Instance off with `tailnet: false` at launch or hire (`--tailnet off` in a
+shell) when nothing on another machine needs it, and always for a service that takes connections without authentication,
+such as a broker or a cache left open. The choice is fixed for the Instance's life: to change it, launch again.
+`tailnet: false` on a row says it was kept off; no `tailnet_dns_name` without it means there is no linked tailnet, it
+has not joined yet, its join failed, or its machine's client is too old to join it (on a Mac or a Windows PC, before
+1.3.27).
 
 ## Making Apps
 
