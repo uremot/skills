@@ -87,10 +87,12 @@ online. `uremot guide computes` sets one up and checks it. Check: `list_computes
 
 ## 6. A first agent
 
-Hire one with the person (`uremot guide agents`): `list_apps` for UremotOS, `list_computes` for the machine, and
-`list_connections` for the model account it signs in with. An API key, or a Claude subscription for Claude Code, is
-a connection: with none, the person links one in the Console's **Connections**. Codex with a ChatGPT subscription
-needs none: it signs in on its desk at its first start. Then `hire_agent` with a first message that gives it a task the person chose. Give the person the
+Hire one with the person (`uremot guide agents`). Use `list_apps` for UremotOS and `list_computes` for the machine.
+The Console's **Connections → Explore** shows sign-in methods, including those completed at hire.
+For saved model credentials, call `list_connections` with `{"for_hire":true}` when supported. Personal ChatGPT users can
+choose Codex and follow a device code in private chat for each agent. OpenCode offers eligible free models
+without a key, subject to provider limits. Cloud usage is separate. See `uremot guide connections`.
+Then `hire_agent` with a first message that gives it a task the person chose. Give the person the
 watch link; the agent reports back in their chat. To see a desk without an agent, `launch_instance` with UremotOS and
 `screenshot`; `uremot guide onboarding` makes an App from a repository.
 

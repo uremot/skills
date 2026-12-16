@@ -11,9 +11,11 @@ installation, a model sign-in or a provider's API key. A variable is a named val
 
 ## What is in reach
 
-- `list_connections` names the connections and variables in reach and how a program inside an Instance uses each,
-  never a value. Its name stays, though it lists both.
-- Inside an Instance, `uremot var list` lists what it can read, with each one's usage instructions.
+- For hiring or switching, use `list_connections` with `{"for_hire":true}` or `uremot var list --for-hire`.
+  Each saved choice gives compatible harnesses, provider, auth and connection name. An empty list still
+  allows sign-in at hire. For OpenCode, use a listed prefix where provided.
+- For all connections, variables and usage instructions, use `list_connections` or `uremot var list`.
+  Use this form if the tool lacks the hiring filter. Choose only sign-in methods it supports.
 
 An agent, and the machine it runs on, can reach every connection and variable its person can, not only the one it
 runs on.
@@ -42,9 +44,20 @@ under an environment key (`uremot guide apps`).
 
 ## Model connections
 
-A hired agent's harness runs on one model provider, named at hire with how it signs in: `key`, an API key connection
-of that provider, or `subscription`, a Claude Code subscription-token connection or Codex's own ChatGPT sign-in with
-no connection. A hire the harness cannot run on that provider and sign-in is refused with the reason.
+In **Connections → Explore**, choose a provider to see its sign-in methods. **Your connections** lists
+saved credentials. At hire or when changing an agent, choose the provider, method and any existing connection
+by name. A person can save one credential for use by several of their agents.
+
+| Harness and provider | How to sign in |
+| --- | --- |
+| Claude Code, `anthropic` | `subscription` with a personal connection made with `claude setup-token`, `key` with an Anthropic API key, or `desk` to sign in on that agent's desk. |
+| Codex, `openai` | `subscription` with no connection for a personal ChatGPT account. The person follows a device prompt in the agent's private chat for each new agent. Codex remembers the sign-in in that agent's home until it expires or is revoked. |
+| Codex, `openai` with a saved credential | `key` with an OpenAI API key. Eligible ChatGPT Business or Enterprise users may also choose `access_token` with a personal Codex token on a trusted desk. |
+| OpenCode, provider from Explore | `key` with the provider's named API key or `desk` for a provider offering native setup. Anthropic plan API credits use a separate `api_credits` connection with `auth: key` in OpenCode only. |
+| OpenCode, `opencode` | `free` needs an explicit eligible `opencode/<model>` and no credential. A free model can have limits and different data terms. Desk usage is billed separately. |
+
+Omit `connection` at hire for native sign-in or free access. Clear it explicitly on an update. Never copy a
+login between desks. If a free model is unavailable, report it and let the person choose a different setup.
 
 ## When a person must sign in
 
