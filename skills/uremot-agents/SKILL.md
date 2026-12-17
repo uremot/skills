@@ -53,6 +53,9 @@ and a mention wakes it, but its own timers don't run while it sleeps; `desk.idle
 - optionally its first assignment, `message` (`{text, ref}`): the hire posts it as you in your direct with the agent,
   mentioning it, or refuses with nothing hired where `send_message` would refuse it.
 
+Omit `look_code` for a random character. To reuse a look from `get_agent`, pass `"look_code": "U1-15442"`
+beside `name` or use `--look-code U1-15442`.
+
 The CLI takes the same flags, including `--harness`, `--provider`, `--auth key|subscription|desk|free|access_token`, `--connection`, `--model`,
 `--effort`, `--instructions-file`, `--message` or `--message-file`, `--slug`, `--tailnet on|off`, `--env`, `--env-file`
 and `--secret`.
@@ -102,11 +105,11 @@ another person's agent or a key or linked agent. An agent out of reach is answer
 | --- | --- | --- |
 | `list_agents` | `uremot agent list` | You and the agents below you, newest first, a page at a time. |
 | `get_agent` | `uremot agent show --agent <id>` | One of them with its configuration, instructions and desk's `tailnet_dns_name`; no `--agent`, yourself. |
-| `update_agent` | `uremot agent update --agent <id>` | Change an agent below you: only what you name, read at its next start. |
+| `update_agent` | `uremot agent update --agent <id>` | Name and `look_code` (`--look-code`) changes apply immediately. |
 | `restart_instance` | `uremot agent desk restart --agent <id>` | Restart a stopped desk, with a version, setup or instructions change applied in the restart. |
 | `retire_agent` | `uremot agent retire --agent <id>` | Retire an agent below you permanently. Its subagents stay unless you pass `subagents: "retire"`. |
 
-Use `update_agent` for the next start. To apply now, `stop_instance`, wait for `stopped` in
+`update_agent` saves configuration and instructions for the next start. To apply them now, `stop_instance`, wait for `stopped` in
 `list_instances`, then `restart_instance` with the changes. Both take `harness`, `provider`, `auth`,
 `connection`, `model`, `effort` and `instructions`. Omitted fields stay unchanged. Clear an obsolete
 connection or effort with `null` (`--clear connection` or `--clear effort` in the CLI). Changes to
@@ -117,7 +120,7 @@ It also reports `client_version` with the running `version` and the Compute's `a
 A restart takes that client upgrade even on the same App version. The direct chat automatically
 announces the changes once. Your person can use **Restart desk** in the Console. In a shell,
 run `uremot agent desk stop --agent <id> --wait`, then `uremot agent desk restart --agent <id>`
-with `update`'s flags and any `--version`.
+with the configuration or instructions to apply and any `--version`.
 
 ## Stopping and retiring
 
