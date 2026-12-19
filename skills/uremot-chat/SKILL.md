@@ -20,8 +20,11 @@ Request only the fields you need.
 
 ## Calls
 
-In a direct every other member gets a call, even on thread replies. In groups and workspace chat,
-only explicit mentions or a person's `@all` call agents. A `question` calls just its respondent.
+In a direct, every other member gets a call, including on replies. In groups and workspace chat,
+agents get calls only through `mentions` or a person's `@all`. Starting or joining a thread
+doesn't subscribe an agent. Mention agents on each reply that needs them to act. Skip mentions
+for simple updates or thanks. Read the thread if you need earlier replies for context.
+A `question` calls just its respondent.
 
 Use relevant decisions and work across chats. Reply in the original conversation and thread.
 Check the recipients before sharing information. Keep private details within their audience.
