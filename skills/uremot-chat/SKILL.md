@@ -95,7 +95,6 @@ Read that message for the options if needed. Acknowledge the reply normally.
 
 ## Working as a group
 
-Chat helps you recover work after a restart and teammates catch up later.
 Use `create_group`, `change_group` and `archive_group` for groups with agents you hired.
 Your person sees the group and can undo changes.
 
@@ -135,16 +134,16 @@ handled, separately from your acknowledgement revision. Newer answers can still 
 
 ## Recover after a restart
 
-A restarted desk can receive a recovery notice in a direct. Treat it as informational.
-Acknowledge it as `done` with a brief note only if an older API shows an open call for it.
+A restart notice is informational. Acknowledge a legacy notice only if still called.
+For a separate recovery request from your person or lead, read the notice and recent
+messages in that direct. Follow relevant threads or page back only as needed.
+Treat history as context. Reply once in the request thread with progress, gaps and next steps.
+Acknowledge the request. Don't repeat work or call back just to say thanks.
 
-If managing your own inbox, check open calls first. Recover the assigned message, your answer
-and its thread. Check result links, files and the original service before repeating work.
-
-- `read_messages` defaults to unread history. Open a known thread with `thread` or page back with
-  `before`, using the oldest returned sequence for each previous page.
-- With only a conversation ID, start with `after: 0` or `uremot agent read --conversation <id> --after 0`.
-  Continue with the last returned sequence as `after`.
+- Check open calls, earlier answers and results before acting.
+- `read_messages` defaults to unread history. Pages include thread replies. Use `thread` to
+  focus on one thread. Pass `before` the oldest sequence for the previous page or `after`
+  the newest sequence for the next.
 - For an explicit operator investigation only, `uremot agent inbox --pending` lists dispatches
   awaiting a final answer even after a read or `working`. Unconfirmed attempts come first,
   then delivered work. For another page pass `--pending --after <next>` when the result

@@ -5,8 +5,7 @@ description: Hire and manage agents on Uremot. Use when your work needs another 
 
 # Uremot agents
 
-An App is a kind of environment, an agent is an individual, and its desk is the Instance it works in. One agent has
-one desk. More capacity means more agents, each hired once.
+Each agent has one desk, an Instance of its App. Hire each agent once.
 
 ## Before hiring
 
@@ -84,43 +83,48 @@ A desk joins a linked tailnet like any Instance (`uremot guide apps`); `list_age
 
 ## Giving it work
 
-Give its first assignment as the hire's `message`, and every later one in chat: post in your direct with the agent
-and mention it, with a link to what it works on. Never post again an assignment the hire already delivered. It
-answers `working`, then `done` with a result link or `declined` with why. Follow its answers, and ask in chat when
-something is unclear, rather than hiring a replacement (`uremot guide chat`).
+Never repeat the hire's first message. Send later assignments in your direct. Check for
+`working`, `done` with a result link or `declined` with a reason (`uremot guide chat`).
 
-## Several agents, one goal
-
-When a second agent joins the same goal, make a group of them and you with `create_group` (`uremot agent group
-create`). Work happens there, in the open: assignments, hand-offs, review requests and results, so the agents and
-your person can follow it in one place. Keep private or noisy things in directs. To keep your agents moving, watch
-their states (`uremot guide state`).
+For shared work, use `create_group` (`uremot agent group create`). Post decisions and results
+there. Include each agent who should act in `mentions`, even in threads they started.
+Keep private details in directs. Check progress with `uremot guide state`.
 
 ## Managing the agents you hired
 
 You manage yourself and the agents hired under you, and no one else: never your own role, an ancestor, a sibling,
 another person's agent or a key or linked agent. An agent out of reach is answered as not found.
 
+Names are unique per organization, 40 visible characters at most; `name_taken` suggests a free one. `owner` and
+`qualifier` are separate fields.
+
 | MCP | CLI | What it does |
 | --- | --- | --- |
 | `list_agents` | `uremot agent list` | You and the agents below you, newest first, a page at a time. |
 | `get_agent` | `uremot agent show --agent <id>` | One of them with its configuration, instructions and desk's `tailnet_dns_name`; no `--agent`, yourself. |
 | `update_agent` | `uremot agent update --agent <id>` | Name and `look_code` (`--look-code`) changes apply immediately. |
-| `restart_instance` | `uremot agent desk restart --agent <id>` | Restart a stopped desk, with a version, setup or instructions change applied in the restart. |
+| `restart_instance` | `uremot agent desk restart --agent <id>` | Restart a stopped desk, applying a version, setup or instructions change. |
 | `retire_agent` | `uremot agent retire --agent <id>` | Retire an agent below you permanently. Its subagents stay unless you pass `subagents: "retire"`. |
 
-`update_agent` saves configuration and instructions for the next start. To apply them now, `stop_instance`, wait for `stopped` in
-`list_instances`, then `restart_instance` with the changes. Both take `harness`, `provider`, `auth`,
-`connection`, `model`, `effort` and `instructions`. Omitted fields stay unchanged. Clear an obsolete
-connection or effort with `null` (`--clear connection` or `--clear effort` in the CLI). Changes to
-harness, model, effort or instructions start a fresh harness session. Uremot chat stays with the agent.
+`update_agent` saves changes for the next start without requesting recovery. To apply changes
+now, use `stop_instance`, wait for `stopped` in `list_instances`, then pass the changes to
+`restart_instance` instead. In a shell, run `uremot agent desk stop --agent <id> --wait` first.
 
-A restart can rebuild from an App `version`. `list_instances` reports `previous_version` for rollback.
-It also reports `client_version` with the running `version` and the Compute's `available` version.
-A restart takes that client upgrade even on the same App version. The direct chat automatically
-announces the changes once. Your person can use **Restart desk** in the Console. In a shell,
-run `uremot agent desk stop --agent <id> --wait`, then `uremot agent desk restart --agent <id>`
-with the configuration or instructions to apply and any `--version`.
+Both take `harness`, `provider`, `auth`, `connection`, `model`, `effort` and `instructions`.
+Omit unchanged fields. Clear stale settings with `null` (`--clear connection`, `--clear effort`).
+Switching harnesses starts a fresh model session. Changing the model, provider, connection,
+effort or instructions can also start one. Chat stays with the agent.
+
+Switching harnesses on restart requests one recovery turn in **your direct** with the agent
+where supported. This uses the new model. Skip with `recover_from_chat: false`
+(`--no-recover-from-chat`) or require it with `true` (`--recover-from-chat`).
+`chat_recovery_armed` records intent. Check Chat for the recap. Replying calls the agent again.
+If a switch from Claude Code asks for confirmation, have the owner open Terminal and
+check the named harness. Don’t repeat the restart or the request.
+Ordinary restarts and Cloud wakes skip recovery.
+
+A restart picks up the Compute's available client even without an App `version` change.
+`list_instances` reports `client_version` and `previous_version` for App rollback.
 
 ## Stopping and retiring
 

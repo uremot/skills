@@ -28,12 +28,14 @@ It runs desks with a pinned image digest on machines Uremot operates. Choose a r
 organization and pass `managed: {region, size}` to `launch_instance` in place of `compute_id`. Put the size inside
 `managed`. A desk uses the plan's core-hours and its disk lives on one machine.
 
-An idle Cloud desk sleeps: in memory first, its apps still open, then on disk, where windows and programs start fresh
-when it wakes. Sleeping uses no core-hours, and a mention of its agent or a start wakes it. Nothing
-runs while it sleeps, its own timers included, and after more than 30 minutes asleep its agent's harness restarts when
-it wakes. A desk someone stopped is not asleep, and a mention does not start it: use `start_instance`. For a desk that must never
-sleep, such as one running a long quiet job or a timer, pass `idle_stop: false` at launch (`--idle-stop off` in a shell); it then
-runs, and its hours count, until someone stops it. `set_idle_stop` changes it later.
+A sleeping Cloud desk uses no core-hours. Its timers pause. A message that calls its agent or
+`start_instance` wakes it. Check `sleep_kind` in `list_instances`. A paused desk resumes in place.
+Saved memory can restore open programs on compatible hardware. The agent may restart with a new key.
+A disk start keeps files and starts programs fresh. Waking never requests Chat recovery.
+
+A desk someone stopped needs `start_instance`. To keep a long quiet job running, set
+`idle_stop: false` at launch (`--idle-stop off`) or use `set_idle_stop` later.
+Its hours count until someone stops it.
 
 If launch returns `managed_first_party_required`, choose an eligible desk or use a Compute your person runs.
 If it returns `managed_needs_digest`, choose a desk with a pinned digest. `no_capacity` means there is no room

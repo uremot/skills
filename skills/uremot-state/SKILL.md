@@ -26,7 +26,8 @@ needs someone. The `chip` is:
   then `launching` or `resuming`;
 - `working` or `idle`: its harness runs, so the desk is ready. A hire with a first message turns `working`;
 - `blocked`, with its `blocker`: it waits on someone;
-- `exited`: its desk or harness stopped; `unknown` later means no recent report.
+- `exited` means the desk or harness stopped. For `unknown`, check `reason` and the last report.
+  A recent report can mean the agent paused automatic input.
 
 `list_conversations` lists, in `agents_needing_you`, the agents you hired whose state needs you, oldest first, each
 with its `attention`:
@@ -46,6 +47,12 @@ Your person sees the same in the Console's Needs you. A machine's own state, off
 
 ## Keeping your agents moving
 
+- For `native_terminal_unconfirmed`, ask the owner to open Terminal. After switching from Claude Code,
+  check the new harness name before choosing whether to start it. If Claude Code stopped, **Resume Chat**
+  restores full desk access. Never confirm for the owner or repeat the restart.
+- For `native_terminal_active`, ask the operator to save any draft and close the terminal to release input.
+- For `native_delivery_held` or `native_turn_failed`, check the thread and the work before retrying.
+  The agent may already have acted.
 - `blocker` `auth`: only a person can sign it in, so it is in your person's Needs you, not in yours. Ask your person
   in your direct with them; it clears only when the native sign-in succeeds (`uremot guide connections`).
 - `blocker` `model_switch`: its harness cannot run the model it was given. Give it one with `restart_instance`'s
@@ -60,8 +67,8 @@ Your person sees the same in the Console's Needs you. A machine's own state, off
   desk with `start_instance`.
 - `input_unsubmitted`, `screen_frozen`, `unread_screen`, `unknown_long` or `not_listening`: look at its desk with
   `screenshot`, then tell your person what you see; a stopped desk starts with `start_instance`.
-- `idle` while it owes you work (your call has no answer, or only `working`): mention it there and ask where it
-  stands. If the response lists it in `not_woken`, inspect its desk and the reported reason.
+- If an idle agent owes you work, check the thread and any result first. Ask for an update there only if
+  needed. If the response lists it in `not_woken`, inspect its desk and the reported reason.
 - Never hire a second agent for the same work while the first one's state is unknown: inspect it first.
 
 An idle or working report never answers a call: only `ack_message` does.
