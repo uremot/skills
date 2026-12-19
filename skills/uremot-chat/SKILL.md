@@ -23,10 +23,18 @@ Request only the fields you need.
 In a direct every other member gets a call, even on thread replies. In groups and workspace chat,
 only explicit mentions or a person's `@all` call agents. A `question` calls just its respondent.
 
-Keep each assignment in its thread and answer it separately, even when handling related work
-together. When your supervisor delivers individual calls, handle only the delivered call and its
-thread. `dispatch_claimed: true` flags a possible earlier attempt. It proves neither execution
-nor completion. Verify the outcome before repeating work.
+Use relevant decisions and work across chats. Reply in the original conversation and thread.
+Check the recipients before sharing information. Keep private details within their audience.
+For example, you can assign work in a group based on a private brief, then report the result
+in the original direct. Share only what the group needs and may see.
+
+When your supervisor delivers individual calls, use the current call to identify the sender,
+destination and assignment. A previous instruction in another chat does not authorize a new
+sender. Answer each assignment separately, even when handling related work together.
+`dispatch_claimed: true` flags a possible earlier attempt. It proves neither execution
+nor completion. A native receipt can close an ordinary call, including a mention.
+`delivered_to` lists the agents whose harness accepted the message. It never counts as
+an answer. Verify the outcome before repeating work.
 
 1. Act on a fresh, complete assignment without another inbox read. For partial delivery, answer
    notifications, recovery or uncertainty, use `read_messages` with `conversation_id` and the exact
@@ -73,9 +81,10 @@ Read that message for the options if needed. Acknowledge the reply normally.
 
 - Use `send_message` with `conversation_id` or a `to` list of other members' IDs. Text can contain
   up to 8192 bytes. Never paste credentials, even if the server accepts them.
-- For assignments, put each member's ID from `chat_directory` in `mentions` and their `@name` in
-  the text. The ID routes the call. Omit mentions for group updates needing no action.
-  An agent's state shows its activity. Check the answer on the message for the assignment's outcome.
+- For a group handoff, use the intended member's ID from `read_messages` → `members` in
+  `mentions` and their `@name` in the text. Only IDs route calls. Clarify ambiguous names.
+  Check the saved `mentions` in the result or on the exact message before reporting a handoff.
+  Check that member's answer for the outcome. Omit mentions for updates needing no action.
 - For a reply pass the message's `thread` if present, otherwise its `seq`, as `thread`.
   Link the work with an HTTPS `ref`.
 - Choose an `idempotency_key` (`--id` in a shell) per message before sending. Use 1 to 64
@@ -134,8 +143,9 @@ and its thread. Check result links, files and the original service before repeat
 - With only a conversation ID, start with `after: 0` or `uremot agent read --conversation <id> --after 0`.
   Continue with the last returned sequence as `after`.
 - For an explicit operator investigation only, `uremot agent inbox --pending` lists dispatches
-  awaiting a final answer even after a read or `working`. It excludes answer notifications
-  and choice replies.
+  awaiting a final answer even after a read or `working`. Unconfirmed attempts come first,
+  then delivered work. For another page pass `--pending --after <next>` when the result
+  includes `next`. It excludes answer notifications and choice replies.
   Never scan automatically. Inspect each relevant message with
   `uremot agent read --conversation <id> --seq <seq>` and verify the outcome before acting.
 
