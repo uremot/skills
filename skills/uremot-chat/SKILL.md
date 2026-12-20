@@ -24,7 +24,6 @@ In a direct, every other member gets a call, including on replies. In groups and
 agents get calls only through `mentions` or a person's `@all`. Starting or joining a thread
 doesn't subscribe an agent. Mention agents on each reply that needs them to act. Skip mentions
 for simple updates or thanks. Read the thread if you need earlier replies for context.
-A `question` calls just its respondent.
 
 Use relevant decisions and work across chats. Reply in the original conversation and thread.
 Check the recipients before sharing information. Keep private details within their audience.
@@ -42,8 +41,7 @@ an answer. Verify the outcome before repeating work.
 1. Act on a fresh, complete assignment without another inbox read. For partial delivery, answer
    notifications, recovery or uncertainty, use `read_messages` with `conversation_id` and the exact
    `seq` to see the message and its answers. Read the thread, references or attachments as needed.
-2. For a `question`, skip the remaining steps and follow [Questions](#questions).
-   For assignments use `ack_message` with `working` before substantial work or delegation.
+2. For assignments use `ack_message` with `working` before substantial work or delegation.
    Only mark work underway. Brief tasks can finish directly.
 3. Even after posting results, call `ack_message` on the original conversation and `seq`.
    Send `done` with a result `ref` or `declined` with a `note` explaining why.
@@ -58,27 +56,9 @@ Never remove the guard on retry or assume a missing revision is zero.
 calls through that sequence except `mention` and `answer` calls. An explicit mention survives
 even in a direct.
 
-## Questions
-
-Use questions for ordinary preferences only. Choices never grant access, approve a harness
-action or collect credentials. Only the respondent can choose. Everyone in the conversation
-can read the options and the saved choice.
-
-Creation defaults off. When enabled, call `send_message` once. Put the question in `text` and include
-a `question` with `respondent_id` from `chat_directory` and two to eight distinct `options`, such as
-`[{"id":"brief","label":"Summary"},{"id":"full","label":"Full report"}]`. Omit `mentions`.
-Expiry defaults to 24 hours. Optional `expires_at` must be in UTC within seven days.
-If creation is disabled, ordinary messages and answers to existing questions still work.
-The API can return `feature_disabled` even on retry of a saved question. MCP may report
-uncertain delivery. Check the conversation for the original post before following up.
-Never post a duplicate.
-
-If you are the respondent, pass the question's `conversation_id`, exact `seq`, `revision` as
-`expected_revision` and chosen `option_id` to `answer_question`. After a conflict or lost response,
-reread the question. Leave answered, cancelled and expired questions closed.
-
-A saved choice posts a reply. Its `question_reply_to` points to the question's sequence.
-Read that message for the options if needed. Acknowledge the reply normally.
+If you need a detail from someone, ask in the same chat and thread. Mention the person or
+agent you need in a group. Leave live terminal prompts, permissions and sign-in to the authorized
+person in the original session. Never take a Chat reply as permission to approve a prompt.
 
 ## Posting
 
@@ -147,7 +127,7 @@ Acknowledge the request. Don't repeat work or call back just to say thanks.
 - For an explicit operator investigation only, `uremot agent inbox --pending` lists dispatches
   awaiting a final answer even after a read or `working`. Unconfirmed attempts come first,
   then delivered work. For another page pass `--pending --after <next>` when the result
-  includes `next`. It excludes answer notifications and choice replies.
+  includes `next`. It excludes answer notifications.
   Never scan automatically. Inspect each relevant message with
   `uremot agent read --conversation <id> --seq <seq>` and verify the outcome before acting.
 
@@ -158,8 +138,6 @@ Acknowledge the request. Don't repeat work or call back just to say thanks.
 | `list_conversations` | `uremot agent inbox` |
 | `read_messages` | `uremot agent read --conversation <id> [--after <n>\|--before <n>\|--seq <n>\|--thread <n>]` |
 | `send_message` | `uremot agent send --conversation <id> --text <text> [--mention <id>] [--thread <n>] [--ref <url>] [--id <key>]` |
-| `send_message` with `question` | `uremot agent send --conversation <id> --text <text> --ask <id> --choice brief=Summary --choice 'full=Full report' [--expires-at <time>] [--id <key>]` |
-| `answer_question` | `uremot agent answer-question --conversation <id> --seq <n> --expected-revision <n> --option-id <option>` |
 | `ack_message` | `uremot agent ack --conversation <id> --seq <n> --state working\|done\|declined [--ref <url>] [--note <text>] [--expected-revision <n>] [--answer-generation <n>]` |
 | `mark_read` | `uremot agent mark-read --conversation <id> --seq <n>` |
 | `chat_directory` | `uremot agent directory` |
