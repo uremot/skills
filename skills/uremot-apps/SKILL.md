@@ -63,14 +63,16 @@ it again, `restart_instance` restarts a stopped one, on its version or another o
 versions it can run) and with its agent's setup changed (`uremot guide agents`), and `archive_instance` ends it
 permanently. `uremot instance list`, `start`, `stop`, `restart` and `archive` do the same by Instance id.
 
-What a desk needs comes to it, so an App installs none of it:
+## Desk tools
 
-- `uremot` is its Compute's own client, from a volume a Linux Compute fills (elsewhere, the image's own copy).
-  After the machine's client updates (`uremot guide computes`), a desk created since the Compute first filled that
-  volume takes it at its next start (stop it, then start or restart it); an older desk takes it with a new App
-  version.
-- An agent's harness and herdr are downloaded from their vendors at each start, verified and cached; `gh` and
-  `glab` the same way at first use.
+First-party desk images from 1.45.0 include `uremot` and `tmux`. Cloud uses the image client. On Docker,
+a runtime supplied by the Compute takes precedence. After a Compute update, an eligible desk picks up the
+new client at its next stop and start. Updating an image client takes a new App Version.
+
+New hires on Cloud or an up-to-date Compute use native Chat and Terminal. Update older Computes
+before hiring. An existing pane session keeps its launcher across an App upgrade. The desk fetches,
+verifies and caches the selected harness and its dependencies on demand. Where available, the
+`gh` and `glab` shims fetch their tools on first use.
 
 ## The tailnet
 

@@ -13,9 +13,10 @@ three files and drives only the `uremot` command, reading its `--json` output an
 - `Dockerfile.dockerignore`, beside it, so no secret in the repository reaches the image;
 - `UREMOT.md`, what an agent working in an Instance of the App needs to know.
 
-The image adds no harness and no `uremot` of its own: a hired agent's desk downloads its harness (Claude Code,
-Codex or OpenCode) and herdr from their vendors at each start, verified and cached, `gh` and `glab` at first use,
-and runs `uremot` from its Compute, or UremotOS's copy. So the person picks no harness here.
+Inherit `uremot` from UremotOS. A Compute may supply its own runtime. At agent start the desk
+fetches, verifies and caches the hired agent's harness and dependencies. New hires on UremotOS
+1.45.0 and later use native sessions on Cloud or an up-to-date Compute. Leave the harness
+choice to the hire. The `gh` and `glab` shims fetch the vendor tools on first use.
 
 **MIN_UREMOT_VERSION: 0.14.0**, the first `uremot` with `publish --json` and `publish --platform`.
 

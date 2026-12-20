@@ -122,7 +122,9 @@ where supported. This uses the new model. Skip with `recover_from_chat: false`
 On an updated desk, switching from Claude Code starts the new harness automatically
 once the old terminal has stopped. If client 1.3.34 asks to confirm, have the owner
 check Terminal. Don’t repeat the restart or the request.
-Ordinary restarts and Cloud wakes skip recovery.
+Ordinary restarts and Cloud wakes skip the recovery request. On client 1.3.36 and desk images
+from 1.45.0, closing Claude Code’s Terminal and restarting an idle desk can resume the same
+session automatically. Quitting Claude Code leaves the decision with the owner.
 
 A restart picks up the Compute's available client even without an App `version` change.
 `list_instances` reports `client_version` and `previous_version` for App rollback.

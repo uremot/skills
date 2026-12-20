@@ -49,7 +49,8 @@ Your person sees the same in the Console's Needs you. A machine's own state, off
 
 - For `native_terminal_unconfirmed`, ask the owner to check Terminal. After quitting Claude Code,
   **Resume Chat** restores full desk access. Client 1.3.34 may also ask to start a different harness.
-  Never confirm for the owner or repeat the restart.
+  A clean stop with an idle, detached Claude terminal can resume automatically on client
+  1.3.36 and desk images from 1.45.0. Never confirm for the owner or repeat the restart.
 - For `native_terminal_active`, ask the operator to save any draft and close the terminal to release input.
 - For `native_delivery_held` or `native_turn_failed`, check the thread and the work before retrying.
   The agent may already have acted.
