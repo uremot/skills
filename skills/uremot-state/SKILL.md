@@ -47,9 +47,9 @@ Your person sees the same in the Console's Needs you. A machine's own state, off
 
 ## Keeping your agents moving
 
-- For `native_terminal_unconfirmed`, ask the owner to open Terminal. After switching from Claude Code,
-  check the new harness name before choosing whether to start it. If Claude Code stopped, **Resume Chat**
-  restores full desk access. Never confirm for the owner or repeat the restart.
+- For `native_terminal_unconfirmed`, ask the owner to check Terminal. After quitting Claude Code,
+  **Resume Chat** restores full desk access. Client 1.3.34 may also ask to start a different harness.
+  Never confirm for the owner or repeat the restart.
 - For `native_terminal_active`, ask the operator to save any draft and close the terminal to release input.
 - For `native_delivery_held` or `native_turn_failed`, check the thread and the work before retrying.
   The agent may already have acted.

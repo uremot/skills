@@ -119,8 +119,9 @@ Switching harnesses on restart requests one recovery turn in **your direct** wit
 where supported. This uses the new model. Skip with `recover_from_chat: false`
 (`--no-recover-from-chat`) or require it with `true` (`--recover-from-chat`).
 `chat_recovery_armed` records intent. Check Chat for the recap. Replying calls the agent again.
-If a switch from Claude Code asks for confirmation, have the owner open Terminal and
-check the named harness. Don’t repeat the restart or the request.
+On an updated desk, switching from Claude Code starts the new harness automatically
+once the old terminal has stopped. If client 1.3.34 asks to confirm, have the owner
+check Terminal. Don’t repeat the restart or the request.
 Ordinary restarts and Cloud wakes skip recovery.
 
 A restart picks up the Compute's available client even without an App `version` change.
