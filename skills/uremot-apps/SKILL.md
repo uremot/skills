@@ -77,7 +77,8 @@ a client newer than 1.3.42.
 | `continue`, `stop` | `continue`, `stop` | After a desk went back: the others go on, or stay as they are. |
 
 - `update` interrupts nobody, and your own desk waits until you have finished. The agent keeps its chat, sign-in and
-  home folder. Files outside it and programs left running are gone, so put work in the home folder or push it first.
+  work folder, the one its session starts in. Everything else on the desk is gone: other files, also those in `~` and
+  Downloads, installed programs and what was left running. Keep work in the work folder or push it first.
 - `update_now` cuts the agent off in the middle of its work, and a viewer loses what is unsaved. On your own desk it
   ends your turn before you can answer. Use it only when your person wants that desk updated right away.
 - The list covers all of your person's agents here, and the update under way is theirs too. Update desks of agents you
@@ -86,9 +87,10 @@ a client newer than 1.3.42.
 
 ## Desk tools
 
-First-party desk images from 1.45.0 include `uremot` and `tmux`. Cloud uses the image client. On Docker,
-a runtime supplied by the Compute takes precedence. After a Compute update, an eligible desk picks up the
-new client at its next stop and start. Updating an image client takes a new App Version.
+First-party desks have `uremot` and `tmux`. Their machine brings `uremot`, and a desk moves to each new release by
+itself while it rests: that takes no App Version, no restart and nothing from you. From App version 1.47.0 the image
+holds no `uremot` at all, so a self-hosted Compute must bring it. One that is too old refuses the launch, the hire or
+the update with `compute_outdated`: ask your person to update Uremot on that machine, then try again.
 
 New hires on Cloud or an up-to-date Compute use native Chat and Terminal. Update older Computes
 before hiring. An existing pane session keeps its launcher across an App upgrade. The desk fetches,
