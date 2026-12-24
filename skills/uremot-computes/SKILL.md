@@ -54,8 +54,9 @@ machine, choose the organization and workspace, and press **Join**. It also need
 
 - `uremot compute status` prints the identity, then `containers` (`available (container engine <version>)`, `unavailable: no
   container engine answers`, `unavailable: Docker is installed, but this user can't reach it…` or `blocked by local
-  policy`) and `service` (`active`, `inactive`, `failed`, or `not installed`). It works before enroll too; `--json`
-  carries `containers`, `containers_reason` (`no engine` or `no permission`) and `service`.
+  policy`), `service` (`active`, `inactive`, `failed`, or `not installed`), and what the owner allows: `tailnet` and
+  `automatic updates`. It works before enroll too; `--json` carries `containers`, `containers_reason` (`no engine` or
+  `no permission`), `service`, `tailnet` and `automatic_updates`.
 - `journalctl -u uremot-compute` shows the service's log; `docker info` shows whether the engine answers.
 
 ## Repair
@@ -68,9 +69,11 @@ machine, choose the organization and workspace, and press **Join**. It also need
   refuses this user. `sudo usermod -aG docker $USER`, then log out and in, and start `uremot compute run` (or the
   desktop app) again in the new login. A service install runs as root and never meets this.
 - **`blocked`:** only the machine's owner can allow containers again, on that machine.
-- **Old client:** `uremot update` installs the latest release, after verifying it. A desk created since the
-  machine first filled its runtime takes it at its next start (stop, then start or restart it); an older desk takes
-  it with a new App version.
+- **Old client:** `uremot update` installs the latest release, after verifying it. It changes no desk.
+- **Old desk:** a machine gives its desks new versions of Uremot by itself, one to two hours after a release, and a desk moves
+  when its agent rests and nobody watches. One on an older App version needs the App's newest version first; only on
+  Linux, and if its machine already had a version when it was created, does it take one at a stop and start. `automatic updates` in `uremot compute status` says whether the machine's owner allows it; only
+  the owner changes that, with `uremot compute updates allow` or `block`.
 - **Broken identity:** `uremot compute recover --grant-stdin`, with a recovery grant a workspace admin issues from
   the machine's page in the Console, keeps its Compute record (`sudo` on a service install, which it stops and
   starts again). Anywhere else, stop the daemon first: recover refuses while it runs. Without a grant, stop the

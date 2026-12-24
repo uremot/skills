@@ -63,6 +63,27 @@ it again, `restart_instance` restarts a stopped one, on its version or another o
 versions it can run) and with its agent's setup changed (`uremot guide agents`), and `archive_instance` ends it
 permanently. `uremot instance list`, `start`, `stop`, `restart` and `archive` do the same by Instance id.
 
+## Updating agents' desks
+
+`get_app_updates` (`uremot instance updates list`) shows which desks of your person's agents are behind their App's
+newest version, and how far the updates asked for are. `change_app_updates` starts and steers them; the commands need
+a client newer than 1.3.42.
+
+| `action` | `uremot instance updates` | What it does |
+| --- | --- | --- |
+| `update`, with `instance_ids` | `start <id>...` | Updates these desks, each once its agent has finished and nobody views it. |
+| `update_all` | `start --all` | The same for every desk in `available`. |
+| `update_now`, with one id | `now <id>` | Stops waiting for a desk that was asked for. |
+| `continue`, `stop` | `continue`, `stop` | After a desk went back: the others go on, or stay as they are. |
+
+- `update` interrupts nobody, and your own desk waits until you have finished. The agent keeps its chat, sign-in and
+  home folder. Files outside it and programs left running are gone, so put work in the home folder or push it first.
+- `update_now` cuts the agent off in the middle of its work, and a viewer loses what is unsaved. On your own desk it
+  ends your turn before you can answer. Use it only when your person wants that desk updated right away.
+- The list covers all of your person's agents here, and the update under way is theirs too. Update desks of agents you
+  didn't hire, `continue` and `stop` only when they want it.
+- A desktop without an agent and a service are never updated this way, because they would lose their files or data.
+
 ## Desk tools
 
 First-party desk images from 1.45.0 include `uremot` and `tmux`. Cloud uses the image client. On Docker,
