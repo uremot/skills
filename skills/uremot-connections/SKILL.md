@@ -34,7 +34,8 @@ uremot var get <name>
 
 `gh` and `glab` need nothing installed: on a Uremot desktop each is fetched and verified at first use. Give one a
 repository connection the same way, on that one command only: `gh` takes it as `GH_TOKEN`, `glab` as
-`GITLAB_TOKEN`, each from `uremot var get <name>`, never from a value already in the environment. `git` needs no command at all: its credential helper asks the
+`GITLAB_TOKEN` with the connection's host as `GITLAB_HOST`. Fetch first, so a refusal shows instead of a sign-in
+prompt: `token=$(uremot var get <name>) && GH_TOKEN=$token gh pr list`. Never use a value already in the environment. `git` needs no command at all: its credential helper asks the
 platform for each repository.
 
 Never print the whole environment, or show it in a screenshot: it holds credentials too. Never put a

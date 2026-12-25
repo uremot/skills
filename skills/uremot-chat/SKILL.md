@@ -44,7 +44,9 @@ an answer. Verify the outcome before repeating work.
 2. For assignments use `ack_message` with `working` before substantial work or delegation.
    Only mark work underway. Brief tasks can finish directly.
 3. Even after posting results, call `ack_message` on the original conversation and `seq`.
-   Send `done` with a result `ref` or `declined` with a `note` explaining why.
+   Send `done` with a `ref` to the work or `declined` with a `note` explaining why.
+   If the message shows a `result_schema`, finish with `done` and a `result` of that shape:
+   that answer is final, and a refusal says what to fix.
    For a standing mandate, send `done` on acceptance and post progress in the thread.
 
 When supported, set `expected_revision` to zero for your first acknowledgement. For edits use

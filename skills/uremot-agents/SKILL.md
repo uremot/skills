@@ -29,15 +29,17 @@ and a mention wakes it, but its own timers don't run while it sleeps; `desk.idle
 
 ## Hiring
 
-`hire_agent`, or `uremot agent hire` in a shell, creates the agent and its desk in one step:
+`hire_agent`, or `uremot agent hire` in a shell, creates the agent and its desk in one step. Four fields
+are enough: `name`, `instructions`, `connection`, `idempotency_key`. It takes:
 
-- its name, and its `desk`: the placement, the App (`app_id` or `listing_id`) and the `variant_id`. A machine
-  placement takes `compute_id` and optionally one of the machine's `sizes` as `size`. Cloud takes a region and size in
+- its name, and its `desk`: the placement, the App (`app_id` or `listing_id`) and the `variant_id`. Left out:
+  UremotOS, its first variant, on Uremot Cloud. A machine placement takes `compute_id` and optionally one of the machine's `sizes` as `size`. Cloud takes a region and size in
   `managed`. Optionally its `slug` (its name in the workspace), `env` for plain settings, never a secret, and
   `secrets` for a program that cannot ask for a value (`uremot guide apps`), and `tailnet` (below). `env` can run
   code on the desk: set only what your person asked for, your task needs or the App declares, never a value from a
   web page or someone else's message. All are fixed once hired: a change means a new hire. An App refuses a hire without its required variables;
-- `harness`, `provider`, `auth` and any `connection` name. For personal ChatGPT use `codex`, `openai`,
+- `harness`, `provider`, `auth` and any `connection` name. A `connection` alone decides the three you leave out.
+  For personal ChatGPT use `codex`, `openai`,
   `subscription` and no connection. The person signs in through private chat. For OpenCode, use a
   `provider/model` ID. Free access takes `opencode` as harness and provider, `free` as auth and the person's
   chosen `opencode/<model>` without a connection. Never switch to paid access automatically. Omit `effort`
@@ -56,24 +58,24 @@ Omit `look_code` for a random character. To reuse a look from `get_agent`, pass 
 beside `name` or use `--look-code U1-15442`.
 
 The CLI takes the same flags, including `--harness`, `--provider`, `--auth key|subscription|desk|free|access_token`, `--connection`, `--model`,
-`--effort`, `--instructions-file`, `--message` or `--message-file`, `--slug`, `--tailnet on|off`, `--env`, `--env-file`
-and `--secret`.
+`--effort`, `--instructions-file`, `--message` or `--message-file`, `--slug`, `--tailnet on|off`, `--env`, `--env-file`,
+`--secret` and `--idempotency-key`.
 
 ```sh
 cat > role.md <<'EOF'
 You review pull requests for correctness and tests, and answer each with a review link.
 EOF
-uremot agent hire --name reviewer --compute <id> --app <id> --variant <id> \
-  --harness claude-code --provider anthropic --auth key --connection <name> \
-  --instructions-file role.md --message "Review https://git.example.com/acme/web/pull/12"
+uremot agent hire --name reviewer --connection <name> --instructions-file role.md \
+  --idempotency-key reviewer-web-12 --message "Review https://git.example.com/acme/web/pull/12"
 ```
 
 The result names the agent, its desk Instance, where its first message is (`conversation_id` and `seq`, or `null`)
 and a link a person can open to watch it. It records intent, not readiness: the desk still has to start
 (`uremot guide state`).
 
-**A lost response may mean the hire succeeded.** Never send the same hire again automatically. Look for the agent in
-`chat_directory` and its desk in `list_instances`, and hire again only once you know it does not exist.
+**A lost response may mean the hire succeeded.** With an `idempotency_key`, the same hire resent within a day
+returns the first agent; other arguments get `hire_conflict`. Without one, never resend automatically: first find
+the agent in `chat_directory` and its desk in `list_instances`.
 
 ## Its desk on the tailnet
 

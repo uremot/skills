@@ -47,6 +47,8 @@ Try once more after a few minutes, then tell your person.
 `launch_instance` starts an App's variant on a machine and returns a URL a person can open to watch it. In a shell,
 `uremot instance launch` does the same, and its `--env-file` (mode `0600`) keeps `env` values out of your transcript.
 `hire_agent` and `uremot agent hire` take the same `slug`, `env`, `secrets` and `tailnet`, fixed once created.
+A lost answer may mean the launch succeeded: send an `idempotency_key` (`--idempotency-key`), and the same launch
+resent within a day returns the first Instance; other arguments get `launch_conflict`.
 
 - A service is reached by its `slug` only from its workspace on the same machine. From anywhere else, use its
   full name on the tailnet (below).
